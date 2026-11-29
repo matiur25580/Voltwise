@@ -4,6 +4,10 @@
 
 Voltwise is a multi-tenant energy operations and decision-support platform for organizations that need to understand electricity demand, coordinate distributed energy assets, inspect telemetry, and evaluate flexibility scenarios. It brings facility and asset registries, device ingestion, energy analytics, demand-response simulation and tariff-aware battery scheduling into one auditable workspace.
 
+> **Distinct product focus:** Distributed Energy Asset & Facility Operations. Voltwise focuses on the operational layer around distributed energy assets: tenant-scoped facility and equipment registries, device identity and provisioning, validated telemetry intake, operational visibility, and human-reviewed flexibility simulations. It is the asset-and-device operations workspace—not the portfolio forecasting and incident-intelligence product.
+
+See [Product Positioning](docs/product-positioning.md) for the intended user, product boundary, and distinction from the other energy portfolio projects.
+
 > **Project status:** Portfolio software prototype. Identity and organization management, facility and asset registry, device telemetry ingestion, energy analytics, demand-response simulation and time-of-use battery scheduling are implemented in the current main-branch roadmap. The product overview includes demonstration metrics; the local device simulator generates synthetic readings, not physical meter data. This is not a certified energy management, grid-control or safety system.
 
 ## Who it is for
