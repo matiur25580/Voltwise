@@ -71,3 +71,9 @@
 - [ ] Backup/restore runbook and retention policies
 - [ ] Accessibility, performance, and responsive design review
 - [ ] Deployment pipeline and production documentation
+
+
+## Product focus and portfolio boundary
+Voltwise's product identity is **Distributed Energy Asset & Facility Operations**. Keep future milestones centered on facility/asset lifecycle, device provisioning, telemetry reliability, operational review, and human-approved flexibility simulation. Broad portfolio forecasting, invoice reconciliation, and automated incident intelligence belong to GridPulse's distinct product positioning and should not be duplicated here without a clear operational reason.
+
+This is a prioritization boundary, not a removal of existing functionality. Existing implemented features and open roadmap items remain intact. Physical equipment control, predictive diagnosis, and AI forecasting must not be claimed unless separately implemented and validated.
