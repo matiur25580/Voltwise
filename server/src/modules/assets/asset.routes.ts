@@ -40,7 +40,7 @@ const assetInput = z.object({
   model: z.string().trim().max(120).optional(),
   capacity: z.object({ value: z.number().positive(), unit: z.string().trim().min(1).max(24) }).optional(),
   commissionedAt: z.coerce.date().optional(),
-  metadata: z.record(z.unknown()).optional()
+  metadata: z.record(z.string(), z.unknown()).optional()
 });
 const assetPatch = assetInput.omit({ facilityId: true }).partial().refine((value) => Object.keys(value).length > 0, "At least one field is required.");
 const pagination = z.object({
