@@ -40,7 +40,7 @@ const assetInput = z.object({
   model: z.string().trim().max(120).optional(),
   capacity: z.object({ value: z.number().positive(), unit: z.string().trim().min(1).max(24) }).optional(),
   commissionedAt: z.coerce.date().optional(),
-  metadata: z.record(z.unknown()).optional()
+  metadata: z.record(z.string(), z.unknown()).optional()
 });
 const assetPatch = assetInput.omit({ facilityId: true }).partial().refine((value) => Object.keys(value).length > 0, "At least one field is required.");
 const pagination = z.object({
@@ -73,7 +73,7 @@ assetRouter.post("/facilities", requireAuth, requirePermission("assets:manage"),
   try {
     const input = facilityInput.parse(req.body);
     await assertParentInTenant(req.auth!.tenantId, input.parentFacilityId);
-    const facility = await Facility.create({ ...input, tenantId: req.auth!.tenantId, createdBy: req.auth!.userId });
+    const facility = await new Facility({ ...input, tenantId: req.auth!.tenantId, createdBy: req.auth!.userId }).save();
     await audit(req, "facility.created", "facility", facility.id, { code: facility.code, type: facility.type });
     res.status(201).json({ data: facility });
   } catch (error) { next(error); }
@@ -145,7 +145,7 @@ assetRouter.post("/assets", requireAuth, requirePermission("assets:manage"), asy
     const input = assetInput.parse(req.body);
     const facility = await Facility.findOne({ _id: input.facilityId, tenantId: req.auth!.tenantId }).select("_id");
     if (!facility) throw new AuthError("FACILITY_NOT_FOUND", "The selected facility does not exist in this organization.", 404);
-    const asset = await EnergyAsset.create({ ...input, tenantId: req.auth!.tenantId, createdBy: req.auth!.userId });
+    const asset = await new EnergyAsset({ ...input, tenantId: req.auth!.tenantId, createdBy: req.auth!.userId }).save();
     await audit(req, "energy_asset.created", "energy_asset", asset.id, { assetTag: asset.assetTag, type: asset.type, facilityId: asset.facilityId.toString() });
     res.status(201).json({ data: asset });
   } catch (error) { next(error); }

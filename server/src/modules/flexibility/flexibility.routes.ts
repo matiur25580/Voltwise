@@ -48,11 +48,11 @@ flexibilityRouter.post("/flexibility/simulations", requireAuth, requirePermissio
       reserveSocPercent: input.reserveSocPercent,
       ...(input.tariffRatesPerKwh ? { tariffRatesPerKwh: input.tariffRatesPerKwh } : {})
     });
-    const plan = await FlexibilityPlan.create({
+    const plan = await new FlexibilityPlan({
       ...input, tenantId, facilityId: new Types.ObjectId(facilityId),
       batteryAssetIds: batteries.map((item) => item._id), batteryCapacityKwh,
       ...dispatch, createdBy: req.auth!.userId, status: "proposed"
-    });
+    }).save();
     await AuditEvent.create({ tenantId, actorUserId: req.auth!.userId, action: "flexibility.simulation.created", resourceType: "flexibility_plan", resourceId: plan.id, metadata: { batteryAssetIds: batteryIds, avoidedEnergyKwh: dispatch.summary.avoidedEnergyKwh } });
     res.status(201).json({ data: plan });
   } catch (error) { next(error); }
